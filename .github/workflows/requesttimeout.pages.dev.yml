@@ -22,7 +22,7 @@ jobs:
           node-version: 22
 
       - name: d
-        working-directory: RequestTimeout/.github
+        working-directory: ./
         run: npx wrangler pages deploy ./requesttimeout.pages.dev --project-name=requesttimeout
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAT }}
