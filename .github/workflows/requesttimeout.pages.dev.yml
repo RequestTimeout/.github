@@ -1,0 +1,29 @@
+name: requesttimeout.pages.dev
+
+on:
+  push:
+    paths:
+      - "RequestTimeout/.github/requesttimeout.pages.dev/**"
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */3 * * *" # Runs each 3 hours
+
+jobs:
+  j1:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: s1
+        uses: actions/checkout@v4
+
+      - name: s2
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: d
+        working-directory: RequestTimeout/.github
+        run: npx wrangler pages deploy ./requesttimeout.pages.dev --project-name=requesttimeout
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
