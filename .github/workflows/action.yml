@@ -1,12 +1,19 @@
 name: Main Action File
 
 on:
+  push:
+    paths:
+      - "RequestTimeout/.github/requesttimeout.pages.dev/**"
+    branches:
+      - main
   workflow_dispatch:
   schedule:
+    - cron: "0 * * * *" # Runs each hour
     - cron: "*/5 * * * *" # Runs every 5 minutes
 
 jobs:
-  main:
+  python_scripts:
+    if: github.event_name == 'schedule' && github.event.schedule == '*/5 * * * *'
     runs-on: ubuntu-latest
 
     steps:
@@ -31,3 +38,23 @@ jobs:
           echo "$(printf '=%.0s' {1..100})"
           python scripts/diff.py
           echo "$(printf '=%.0s' {1..100})"
+
+  deploy_requesttimeout-pages-dev:
+    if: github.event_name == 'schedule' || github.event_name == 'push' && github.event.schedule == '0 * * * *'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy
+        working-directory: ./
+        run: npx --log-level=silly wrangler pages deploy ./requesttimeout.pages.dev --project-name=requesttimeout
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ID }}
