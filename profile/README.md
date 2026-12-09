@@ -1,5 +1,5 @@
-# Request Timeout
-Welcome to Request Timeout.
+# RequestTimeout
+Welcome to RequestTimeout.
 
 We build software, developer tools, experiments, and other projects that seemed like a good idea at the time.
 
@@ -27,7 +27,7 @@ We are interested in learning new technologies and building things that solve pr
 ---
 ## Contributing
 
-Request Timeout is an independent organization, and contributions are welcome.
+RequestTimeout is an independent organization, and contributions are welcome.
 
 If you know something we don't, there is a reasonable chance we would like your help.
 
